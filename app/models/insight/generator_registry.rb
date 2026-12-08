@@ -14,6 +14,7 @@ class Insight::GeneratorRegistry
     Insight::Generators::BudgetInsightGenerator,
     Insight::Generators::MaintainedGoalDepletedGenerator,
     Insight::Generators::BillNotCoveredGenerator,
+    Insight::Generators::BalanceForecastNegativeGenerator,
     Insight::Generators::LoanRepaymentChangeGenerator,
     Insight::Generators::BankFeesGenerator,
     Insight::Generators::FixedCommitmentsRatioGenerator

@@ -14,6 +14,7 @@ de:
       spending_anomaly: Transaktionen zu %{category} ansehen
       subscription_audit: Wiederkehrende Buchungen prüfen
       bill_not_covered: "Zum Konto"
+      balance_forecast_negative: Prognose ansehen
       loan_payment_change: "Kredit ansehen"
       bank_fees: "Gebühren ansehen"
       fixed_commitments_ratio: "Wiederkehrende Buchungen prüfen"
@@ -54,6 +55,7 @@ de:
       vs_previous_three_months: vs. die drei Monate davor
       of_income: "des Einkommens"
       short_on: "fehlen am %{date}"
+      low_on: Tiefpunkt am %{date}
       fee_charges:
         one: "%{count} Belastung"
         other: "%{count} Belastungen"
@@ -95,6 +97,7 @@ de:
         below: Hochgerechnet gibst du diesen Monat %{projected_spend} für %{category} aus, rund %{deviation_pct} % weniger als dein jüngster Monatsschnitt von %{baseline_spend}.
       subscription_audit: "%{name} (%{amount}) ist seit dem erwarteten Termin am %{expected_on} nicht mehr aufgetaucht. Vielleicht ist das Abo gekündigt oder die Abbuchung hat sich verschoben."
       bill_not_covered: "%{name} über %{amount} ist am %{due_on} von %{account} fällig. Mit den übrigen Rechnungen und Einkommen, die bis dahin auf diesem Konto geplant sind, fehlen etwa %{shortfall}."
+      balance_forecast_negative: "Mit den Rechnungen, Einnahmen und üblichen Alltagsausgaben von etwa %{daily_spend} pro Tag könnte %{account} am %{negative_on} ins Minus rutschen und um den %{projected_low_date} bei %{projected_low} liegen. Jede Rechnung für sich ist gedeckt; es sind die Alltagsausgaben dazwischen, die das Konto leeren."
       loan_payment_change:
         up: "Deine Rate für %{account} ändert sich am %{effective_on} von %{previous_payment} auf %{new_payment}, %{change_pct} % mehr, laut Tilgungsplan und erfassten Zinssätzen des Kredits."
         down: "Deine Rate für %{account} ändert sich am %{effective_on} von %{previous_payment} auf %{new_payment}, %{change_pct} % weniger, laut Tilgungsplan und erfassten Zinssätzen des Kredits."
@@ -121,6 +124,7 @@ de:
         below: Deine Ausgaben für %{category} sinken
       subscription_audit: Läuft %{name} noch?
       bill_not_covered: "%{account} deckt %{name} möglicherweise nicht"
+      balance_forecast_negative: "%{account} könnte ins Minus rutschen"
       loan_payment_change:
         up: "Die Rate für %{account} steigt"
         down: "Die Rate für %{account} sinkt"
@@ -139,6 +143,7 @@ de:
       spending_anomaly: Ausgaben
       subscription_audit: Abos
       bill_not_covered: "Rechnungen"
+      balance_forecast_negative: Kontostand-Prognose
       loan_payment_change: "Kreditrate"
       bank_fees: "Gebühren"
       fixed_commitments_ratio: "Fixkosten"

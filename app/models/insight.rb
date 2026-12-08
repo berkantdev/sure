@@ -35,6 +35,7 @@ class Insight < ApplicationRecord
     budget_on_track
     maintained_goal_depleted
     bill_not_covered
+    balance_forecast_negative
     loan_payment_change
     bank_fees
     fixed_commitments_ratio

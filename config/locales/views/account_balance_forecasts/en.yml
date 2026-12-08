@@ -1,0 +1,44 @@
+---
+en:
+  account_balance_forecasts:
+    show:
+      title: Balance forecast
+      preview: Preview
+      loading: Loading the forecast…
+      horizon_label: Forecast horizon
+      days:
+        one: "%{count} day"
+        other: "%{count} days"
+      negative_title: The balance may go below zero on %{date}
+      negative_message: "Counting your bills, income and typical everyday spending, it reaches its lowest point of %{low} on %{low_date}."
+      today: Today
+      low_point: Lowest point (%{date})
+      in_days:
+        one: In %{count} day
+        other: In %{count} days
+      everyday_spending: Everyday spending
+      per_day: " / day"
+      not_included: Not included
+      legend:
+        recorded: Recorded
+        forecast: Forecast
+        range: Likely range
+      chart_low_point: Low
+      chart_today: Today
+      interactive_chart: interactive chart
+      chart_description: "Balance forecast for the next %{days} days. Lowest point %{low} on %{low_date}; %{end_balance} at the end."
+      explanation: "Starts from today's balance and adds the open bills, income and transfers of this account on their due dates. In between, the typical everyday spending of the last %{months} months, without bill payments, is spread over each day. The shaded range shows how far a month like the past ones could land from it."
+      explanation_without_spending: "Starts from today's balance and adds the open bills, income and transfers of this account on their due dates. Everyday spending is not included yet: the account needs at least four weeks of history in your family's currency."
+      upcoming: Upcoming
+      date: Date
+      name: Name
+      kind: Type
+      amount: Amount
+      balance_after: Balance after
+      no_events: No bills, income or transfers are due on this account in this period.
+      kinds:
+        bill: Bill
+        income: Income
+        transfer_in: Transfer in
+        transfer_out: Transfer out
+        scheduled: Scheduled
