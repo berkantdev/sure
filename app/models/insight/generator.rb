@@ -106,6 +106,24 @@ class Insight::Generator
       @current_budget
     end
 
+    # The day each balance was last known to be right. A linked account's is
+    # the date of the balance its provider last reported (the current anchor),
+    # which stops moving when syncs stop succeeding. A manual account has no
+    # provider, so its latest entry stands in: a ledger nobody touched for
+    # weeks is not a balance to promise a due date on.
+    def balance_dates_for(accounts)
+      ids = accounts.map(&:id)
+      linked_ids = Account.linked.where(id: ids).pluck(:id)
+
+      anchors = Valuation.current_anchor.joins(:entry)
+                         .where(entries: { account_id: linked_ids })
+                         .group("entries.account_id").maximum("entries.date")
+      activity = Entry.where(account_id: ids - linked_ids).excluding_scheduled
+                      .group(:account_id).maximum(:date)
+
+      anchors.merge(activity)
+    end
+
     def build_insight(insight_type:, priority:, title:, template_key:, facts:, dedup_key:, metadata:, period: nil)
       GeneratedInsight.new(
         insight_type: insight_type,

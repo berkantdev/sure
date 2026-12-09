@@ -47,6 +47,7 @@ es:
       budget_on_track: Presupuesto
       maintained_goal_depleted: Reserva
       bill_not_covered: Recibos
+      balance_forecast_negative: Previsión de saldo
       loan_payment_change: Cuota del préstamo
       bank_fees: Comisiones
       fixed_commitments_ratio: Compromisos fijos
@@ -72,6 +73,7 @@ es:
         one: "%{count} día inactivo"
         other: "%{count} días inactivos"
       short_on: faltarán el %{date}
+      low_on: mínimo el %{date}
       fee_charges:
         one: "%{count} cargo"
         other: "%{count} cargos"
@@ -85,6 +87,7 @@ es:
       budget: Ver presupuesto
       maintained_goal_depleted: Ver reserva
       bill_not_covered: Ir a la cuenta
+      balance_forecast_negative: Ver previsión
       loan_payment_change: Ver préstamo
       bank_fees: Ver comisiones
       fixed_commitments_ratio: Revisar transacciones recurrentes
@@ -107,6 +110,7 @@ es:
         other: "%{count} categorías necesitan atención en tu presupuesto"
       budget_on_track: Tu presupuesto va según lo previsto
       bill_not_covered: "%{account} podría no cubrir %{name}"
+      balance_forecast_negative: "%{account} podría quedar en negativo"
       loan_payment_change:
         up: La cuota de %{account} va a subir
         down: La cuota de %{account} va a bajar
@@ -134,6 +138,7 @@ es:
         near: "%{categories} están cerca de sus límites este mes. Has usado el %{budget_spent_pct}% de tu presupuesto total hasta ahora."
       budget_on_track: Has gastado %{spent} de tu presupuesto de %{budgeted} (%{budget_spent_pct}%) y todo está dentro de su límite.
       bill_not_covered: "%{name}, de %{amount}, vence el %{due_on} y se paga desde %{account}. Contando los demás recibos e ingresos previstos en esa cuenta hasta entonces, faltarán unos %{shortfall}."
+      balance_forecast_negative: "Contando sus recibos, ingresos y el gasto diario habitual de unos %{daily_spend} al día, %{account} podría quedar en negativo el %{negative_on} y bajar hasta %{projected_low} hacia el %{projected_low_date}. Cada recibo por sí solo está cubierto; es el gasto del día a día entre medias lo que vacía la cuenta."
       loan_payment_change:
         up: "La cuota de %{account} pasa de %{previous_payment} a %{new_payment} el %{effective_on}, un %{change_pct}% más, según el cuadro de amortización y los tipos registrados."
         down: "La cuota de %{account} pasa de %{previous_payment} a %{new_payment} el %{effective_on}, un %{change_pct}% menos, según el cuadro de amortización y los tipos registrados."

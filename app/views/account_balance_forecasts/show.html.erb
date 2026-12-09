@@ -1,0 +1,90 @@
+<% forecast = @forecast %>
+<% low_point = forecast.low_point %>
+
+<%= turbo_frame_tag dom_id(@account, :forecast_tab) do %>
+  <div class="space-y-4" data-testid="balance-forecast">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <h3 class="text-base font-medium text-primary"><%= t(".title") %></h3>
+        <%= render DS::Pill.new(label: t(".preview")) %>
+      </div>
+
+      <%= render DS::SegmentedControl.new(aria_label: t(".horizon_label"), class: "bg-surface-inset") do |control| %>
+        <% Account::BalanceForecast::HORIZONS.each do |days| %>
+          <% control.with_segment(t(".days", count: days), active: days == forecast.days,
+                                  href: account_balance_forecast_path(@account, days: days)) %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <% if forecast.negative? %>
+      <%= render DS::Alert.new(
+            variant: :error,
+            title: t(".negative_title", date: l(forecast.first_negative_on, format: :long)),
+            message: t(".negative_message", low: format_money(forecast.money(low_point.balance)), low_date: l(low_point.date, format: :long))
+          ) %>
+    <% end %>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+      <%= summary_card title: t(".today") do %>
+        <%= format_money forecast.money(forecast.start_balance) %>
+      <% end %>
+
+      <%= summary_card title: t(".low_point", date: l(low_point.date, format: :short)) do %>
+        <span class="<%= low_point.balance.negative? ? "text-destructive" : "text-primary" %>">
+          <%= format_money forecast.money(low_point.balance) %>
+        </span>
+      <% end %>
+
+      <%= summary_card title: t(".in_days", count: forecast.days) do %>
+        <%= format_money forecast.money(forecast.end_balance) %>
+      <% end %>
+
+      <%= summary_card title: t(".everyday_spending") do %>
+        <% if forecast.spending_included? %>
+          <%= format_money forecast.money(forecast.daily_spend) %><span class="text-sm text-secondary"><%= t(".per_day") %></span>
+        <% else %>
+          <span class="text-secondary"><%= t(".not_included") %></span>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="rounded-xl bg-container shadow-xs border border-alpha-black-25 p-4 space-y-3">
+      <div id="<%= dom_id(@account, :forecast_chart) %>"
+           class="h-64 w-full text-primary privacy-sensitive"
+           data-controller="balance-forecast-chart"
+           data-balance-forecast-chart-data-value="<%= balance_forecast_chart_data(forecast).to_json %>"></div>
+
+      <ul class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-secondary">
+        <li class="flex items-center gap-1.5"><span class="inline-block w-4 border-t-2 border-primary"></span><%= t(".legend.recorded") %></li>
+        <li class="flex items-center gap-1.5"><span class="inline-block w-4 border-t-2 border-dashed border-primary"></span><%= t(".legend.forecast") %></li>
+        <li class="flex items-center gap-1.5"><span class="inline-block w-4 h-2 rounded-sm bg-surface-inset border border-secondary"></span><%= t(".legend.range") %></li>
+      </ul>
+    </div>
+
+    <p class="text-sm text-secondary">
+      <% if forecast.spending_included? %>
+        <%= t(".explanation", months: Account::BalanceForecast::HISTORY_MONTHS) %>
+      <% else %>
+        <%= t(".explanation_without_spending") %>
+      <% end %>
+    </p>
+
+    <% if forecast.events.any? %>
+      <%= render DS::Table.new(rows: forecast.events, label: t(".upcoming")) do |table| %>
+        <% table.with_column(t(".date")) { |event| l(event.date, format: :long) } %>
+        <% table.with_column(t(".name")) { |event| event.name } %>
+        <% table.with_column(t(".kind")) { |event| t(".kinds.#{event.kind}") } %>
+        <% table.with_column(t(".amount"), numeric: true, class: "privacy-sensitive") do |event|
+             tag.span(format_money(forecast.money(event.amount)), class: event.amount.negative? ? "text-primary" : "text-success")
+           end %>
+        <% table.with_column(t(".balance_after"), numeric: true, class: "privacy-sensitive") do |event|
+             balance = forecast.balance_on(event.date)
+             tag.span(format_money(forecast.money(balance)), class: balance.negative? ? "text-destructive" : "text-secondary")
+           end %>
+      <% end %>
+    <% else %>
+      <p class="text-sm text-secondary"><%= t(".no_events") %></p>
+    <% end %>
+  </div>
+<% end %>

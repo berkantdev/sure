@@ -47,6 +47,7 @@ en:
       budget_on_track: Budget
       maintained_goal_depleted: Reserve
       bill_not_covered: Bills
+      balance_forecast_negative: Balance forecast
       loan_payment_change: Loan payment
       bank_fees: Fees
       fixed_commitments_ratio: Fixed commitments
@@ -72,6 +73,7 @@ en:
         one: idle %{count} day
         other: idle %{count} days
       short_on: short on %{date}
+      low_on: low on %{date}
       fee_charges:
         one: "%{count} charge"
         other: "%{count} charges"
@@ -85,6 +87,7 @@ en:
       budget: View budget
       maintained_goal_depleted: View reserve
       bill_not_covered: Go to account
+      balance_forecast_negative: View forecast
       loan_payment_change: View loan
       bank_fees: View fees
       fixed_commitments_ratio: Review recurring transactions
@@ -107,6 +110,7 @@ en:
         other: "%{count} categories need attention in your budget"
       budget_on_track: Your budget is on track
       bill_not_covered: "%{account} may not cover %{name}"
+      balance_forecast_negative: "%{account} may go below zero"
       loan_payment_change:
         up: "%{account} payment is going up"
         down: "%{account} payment is going down"
@@ -134,6 +138,7 @@ en:
         near: "%{categories} are close to their limits this month. You've used %{budget_spent_pct}% of your total budget so far."
       budget_on_track: You've spent %{spent} of your %{budgeted} budget (%{budget_spent_pct}%) and everything is within its limit.
       bill_not_covered: "%{name} of %{amount} is due on %{due_on} from %{account}. Counting the other bills and income scheduled on that account until then, it will be about %{shortfall} short."
+      balance_forecast_negative: "Counting its bills, income and typical everyday spending of about %{daily_spend} a day, %{account} may go below zero on %{negative_on} and reach %{projected_low} around %{projected_low_date}. Every bill on its own is covered; it is the everyday spending in between that runs the account dry."
       loan_payment_change:
         up: "Your %{account} payment changes from %{previous_payment} to %{new_payment} on %{effective_on}, %{change_pct}% more, according to the loan's schedule and its recorded rates."
         down: "Your %{account} payment changes from %{previous_payment} to %{new_payment} on %{effective_on}, %{change_pct}% less, according to the loan's schedule and its recorded rates."

@@ -74,12 +74,31 @@ class Account < ApplicationRecord
 
   def reload(*)
     @scheduled_entry_flows = nil
+    @scheduled_entry_amounts = nil
     @current_holdings_total = nil
     super
   end
 
   def projected_balance_money
     balance_money + scheduled_entries_total_money
+  end
+
+  # Each scheduled entry that contributes to the projection, paired with its
+  # signed amount in account currency.
+  def scheduled_entry_amounts
+    @scheduled_entry_amounts ||= if balance_type == :non_cash && accountable_type != "Loan"
+      []
+    else
+      entries.excluding_pending.excluding_split_parents
+        .where(entryable_type: [ "Transaction", "Trade" ])
+        .where("entries.date > ?", Date.current)
+        .includes(:entryable)
+        .filter_map { |entry| (amount = convert_scheduled_entry_amount(entry)) && [ entry, amount ] }
+    end
+  end
+
+  def balance_forecast(days: Account::BalanceForecast::DEFAULT_HORIZON, accounts: nil)
+    Account::BalanceForecast.new(self, days: days, accounts: accounts)
   end
 
   enum :classification, { asset: "asset", liability: "liability" }, validate: { allow_nil: true }
@@ -1030,15 +1049,7 @@ class Account < ApplicationRecord
     # [date, signed amount in account currency] for each scheduled entry that
     # contributes to the projection.
     def scheduled_entry_flows
-      @scheduled_entry_flows ||= if balance_type == :non_cash && accountable_type != "Loan"
-        []
-      else
-        entries.excluding_pending.excluding_split_parents
-          .where(entryable_type: [ "Transaction", "Trade" ])
-          .where("entries.date > ?", Date.current)
-          .includes(:entryable)
-          .filter_map { |entry| (amount = convert_scheduled_entry_amount(entry)) && [ entry.date, amount ] }
-      end
+      @scheduled_entry_flows ||= scheduled_entry_amounts.map { |entry, amount| [ entry.date, amount ] }
     end
 
     # Converts a scheduled entry's amount into this account's currency, signed

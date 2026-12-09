@@ -1,0 +1,44 @@
+---
+de:
+  account_balance_forecasts:
+    show:
+      title: Kontostand-Prognose
+      preview: Vorschau
+      loading: Prognose wird geladen…
+      horizon_label: Prognosezeitraum
+      days:
+        one: "%{count} Tag"
+        other: "%{count} Tage"
+      negative_title: Der Kontostand könnte am %{date} ins Minus rutschen
+      negative_message: "Mit deinen Rechnungen, Einnahmen und üblichen Alltagsausgaben erreicht er am %{low_date} seinen Tiefpunkt von %{low}."
+      today: Heute
+      low_point: Tiefpunkt (%{date})
+      in_days:
+        one: In %{count} Tag
+        other: In %{count} Tagen
+      everyday_spending: Alltagsausgaben
+      per_day: " / Tag"
+      not_included: Nicht enthalten
+      legend:
+        recorded: Verlauf
+        forecast: Prognose
+        range: Wahrscheinlicher Bereich
+      chart_low_point: Tiefpunkt
+      chart_today: Heute
+      interactive_chart: interaktives Diagramm
+      chart_description: "Kontostand-Prognose für die nächsten %{days} Tage. Tiefpunkt %{low} am %{low_date}; am Ende %{end_balance}."
+      explanation: "Ausgangspunkt ist der heutige Kontostand. Dazu kommen die offenen Rechnungen, Einnahmen und Überträge dieses Kontos an ihren Fälligkeitstagen. Dazwischen werden die üblichen Alltagsausgaben der letzten %{months} Monate, ohne Rechnungszahlungen, auf jeden Tag verteilt. Der schattierte Bereich zeigt, wie weit ein Monat wie die vergangenen davon abweichen kann."
+      explanation_without_spending: "Ausgangspunkt ist der heutige Kontostand. Dazu kommen die offenen Rechnungen, Einnahmen und Überträge dieses Kontos an ihren Fälligkeitstagen. Alltagsausgaben sind noch nicht enthalten: Dafür braucht das Konto mindestens vier Wochen Verlauf in der Währung deines Haushalts."
+      upcoming: Was kommt
+      date: Datum
+      name: Name
+      kind: Art
+      amount: Betrag
+      balance_after: Kontostand danach
+      no_events: In diesem Zeitraum sind auf diesem Konto keine Rechnungen, Einnahmen oder Überträge fällig.
+      kinds:
+        bill: Rechnung
+        income: Einnahme
+        transfer_in: Übertrag rein
+        transfer_out: Übertrag raus
+        scheduled: Geplant

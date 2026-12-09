@@ -12,6 +12,7 @@ module InsightsHelper
     # the same object seen from two places.
     "maintained_goal_depleted" => "shield-alert",
     "bill_not_covered" => "calendar-x",
+    "balance_forecast_negative" => "trending-down",
     "loan_payment_change" => "landmark",
     "bank_fees" => "receipt",
     "fixed_commitments_ratio" => "scale"
@@ -87,6 +88,8 @@ module InsightsHelper
       facts["budget_spent_pct"] && [ "#{facts["budget_spent_pct"]}%", t("insights.figures.of_budget") ]
     when "bill_not_covered"
       facts["shortfall"] && [ facts["shortfall"], t("insights.figures.short_on", date: facts["due_on"]) ]
+    when "balance_forecast_negative"
+      facts["projected_low"] && [ facts["projected_low"], t("insights.figures.low_on", date: facts["projected_low_date"]) ]
     when "loan_payment_change"
       facts["new_payment"] && [ facts["new_payment"], facts["effective_on"] ]
     when "bank_fees"
@@ -120,6 +123,9 @@ module InsightsHelper
       { text: t("insights.actions.bank_fees"),
         href: transactions_path(q: { account_ids: [ account.id ], categories: fee_names, status: [ "confirmed" ], types: [ "expense", "income" ],
                                      start_date: insight.period_start.to_s, end_date: insight.period_end.to_s }) }
+    when "balance_forecast_negative"
+      account = insight_account(insight)
+      account && { text: t("insights.actions.balance_forecast_negative"), href: account_path(account, tab: "forecast") }
     when "subscription_audit"
       { text: t("insights.actions.subscription_audit"), href: recurring_transactions_path }
     when "cash_flow_warning", "fixed_commitments_ratio"
@@ -200,8 +206,8 @@ module InsightsHelper
       metadata["direction"] == "below" ? :positive : :warning
     when "cash_flow_warning"
       metadata["negative"] ? :negative : :warning
-    when "bill_not_covered"
-      # Paying the bill would take the account below zero.
+    when "bill_not_covered", "balance_forecast_negative"
+      # The account would go below zero.
       :negative
     when "loan_payment_change"
       metadata["new_payment"].to_f < metadata["previous_payment"].to_f ? :positive : :warning

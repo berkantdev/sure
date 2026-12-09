@@ -1,6 +1,6 @@
 class UI::AccountPage < ApplicationComponent
   attr_reader :account, :chart_view, :chart_period, :loan_chart, :as_of, :statement_coverage, :statements,
-              :reconciliation_statuses, :reconciliation_indicator, :can_manage_statements
+              :reconciliation_statuses, :reconciliation_indicator, :can_manage_statements, :forecast
 
   renders_one :activity_feed, ->(feed_data:, pagy:, q:) { UI::Account::ActivityFeed.new(feed_data: feed_data, pagy: pagy, q: q) }
 
@@ -11,10 +11,12 @@ class UI::AccountPage < ApplicationComponent
   # chart, so the Schedule tab's forecast card does not simulate it again.
   # `extra_repayment` is the Extra repayments tab's Loan::ExtraRepayment, and
   # `loan_extra_projection` the projection with it applied, on the same
-  # `as_of`; nil when no extra applies.
+  # `as_of`; nil when no extra applies. `forecast` offers the balance
+  # forecast tab, a preview feature the viewer opts into.
   def initialize(account:, chart_view: nil, chart_period: nil, loan_chart: nil, as_of: Date.current, active_tab: nil,
                  statement_coverage: nil, statements: [], reconciliation_statuses: {}, reconciliation_indicator: nil,
-                 can_manage_statements: false, loan_projection: nil, loan_extra_projection: nil, extra_repayment: nil)
+                 can_manage_statements: false, loan_projection: nil, loan_extra_projection: nil, extra_repayment: nil,
+                 forecast: false)
     @account = account
     @chart_view = chart_view
     @chart_period = chart_period
@@ -29,6 +31,7 @@ class UI::AccountPage < ApplicationComponent
     @reconciliation_statuses = reconciliation_statuses
     @reconciliation_indicator = reconciliation_indicator
     @can_manage_statements = can_manage_statements
+    @forecast = forecast
   end
 
   def id
@@ -71,6 +74,7 @@ class UI::AccountPage < ApplicationComponent
       [ :activity ]
     end
 
+    base_tabs += [ :forecast ] if forecast && Account::BalanceForecast.available_for?(account)
     base_tabs + [ :statements ]
   end
 
@@ -129,6 +133,10 @@ class UI::AccountPage < ApplicationComponent
       render "loans/tabs/extra_repayments",
              account: account, projection: loan_projection, extra_projection: @loan_extra_projection,
              extra_repayment: extra_repayment
+    when :forecast
+      turbo_frame_tag dom_id(account, :forecast_tab), src: helpers.account_balance_forecast_path(account), loading: :lazy do
+        render "account_balance_forecasts/loading"
+      end
     when :statements
       render_statement_tab
     end
