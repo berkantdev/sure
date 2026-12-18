@@ -59,7 +59,9 @@ end
 # Active Storage
 gem "aws-sdk-s3", "~> 1.208.0", require: false
 gem "google-cloud-storage", "~> 1.59", require: false
-gem "image_processing", ">= 1.2"
+gem "image_processing", ">= 2.2.1"
+# ImageProcessing 2 makes its backends optional; Active Storage uses Vips.
+gem "ruby-vips", "~> 2.2"
 
 # Other
 gem "ostruct"
@@ -92,7 +94,7 @@ gem "httparty"
 gem "rotp", "~> 6.3"
 gem "rqrcode", "~> 3.0"
 gem "webauthn", "~> 3.4"
-gem "websocket-driver", "~> 0.8"
+gem "websocket-driver", "~> 0.9"
 gem "activerecord-import"
 gem "rubyzip", "~> 3.4"
 gem "pdf-reader", "~> 2.12"
